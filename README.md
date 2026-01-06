@@ -1,147 +1,147 @@
-# Ultimate Debugging Prompt for Claude
+# Prompt Definitivo de Depuração para Claude
 
 ![DALL·E 2024-07-24 17 14 32 - A sleek, modern 16x9 image representing a debugging prompt for GitHub  The image features a dark theme with code snippets, a magnifying glass focusing](https://github.com/user-attachments/assets/bf48c21a-7200-441d-b18b-57bf81255627)
 
-Welcome to the Ultimate Debugging Prompt for Claude! This sophisticated and carefully engineered prompt is designed to streamline and enhance your debugging process when working with Claude 3.5 Sonnet. 
+Bem-vindo ao Prompt Definitivo de Depuração para Claude! Este prompt sofisticado e cuidadosamente projetado foi desenvolvido para otimizar e aprimorar seu processo de depuração ao trabalhar com Claude 3.5 Sonnet.
 
-## Prompt Structure
+## Estrutura do Prompt
 
-The Ultimate Debugging Prompt for Claude consists of the following main sections:
+O Prompt Definitivo de Depuração para Claude consiste nas seguintes seções principais:
 
-1. **Variables**: A set of predefined variables used to store specific information about the debugging scenario, such as the attached project code, error message, and user task.
-2. **Placeholders**: Designated areas within the prompt where users input the necessary information for their specific debugging case.
-3. **Code Blocks**: Sections of the prompt where users attach the relevant project files, including source code, logs, and configuration files.
-4. **Reasoning and Analysis**: Structured sections that guide Claude's thought process, from generating predictions to narrowing down the root cause of the error.
-5. **Explanations and Instructions**: Areas where Claude provides detailed explanations of the identified issue and step-by-step instructions for resolving it.
+1. **Variáveis**: Um conjunto de variáveis predefinidas usadas para armazenar informações específicas sobre o cenário de depuração, como o código do projeto anexado, mensagem de erro e tarefa do usuário.
+2. **Espaços Reservados**: Áreas designadas dentro do prompt onde os usuários inserem as informações necessárias para seu caso específico de depuração.
+3. **Blocos de Código**: Seções do prompt onde os usuários anexam os arquivos relevantes do projeto, incluindo código-fonte, logs e arquivos de configuração.
+4. **Raciocínio e Análise**: Seções estruturadas que guiam o processo de pensamento do Claude, desde a geração de previsões até a identificação da causa raiz do erro.
+5. **Explicações e Instruções**: Áreas onde o Claude fornece explicações detalhadas do problema identificado e instruções passo a passo para resolvê-lo.
 
-## Variable Explanations
+## Explicação das Variáveis
 
-The following table describes the user inputted variables used in the Ultimate Debugging Prompt for Claude:
+A tabela a seguir descreve as variáveis inseridas pelo usuário no Prompt Definitivo de Depuração para Claude:
 
-| Variable | Description | Input Format |
-|----------|-------------|--------------|
-| `ATTACHED_PROJECT_CODE` | The code blocks represent your attached code files.  If files are small enough, you can copy and paste the code inside.  I recomend you export your entire code repository in one attached file using my [Code-Repository-to-Text-File tool](https://github.com/PixelPoser/Code-Repository-to-Text-File) to circumvent the 5 file upload restriction.  | `<YOUR_FILE_1.py>`, `<YOUR_FILE_2.py>`, `<YOUR_FILE_3.log>` and so on|
-| `APP_USE_CASE` | A brief description of the application's purpose and functionality. | Plain text langugage|
-| `USER_TASK` | A description of the specific task the user was performing when the error occurred. | Plain text language |
-| `ERROR` | The error message or exception encountered during the debugging scenario. | Plain text language or code snippet |
+| Variável | Descrição | Formato de Entrada |
+|----------|-----------|-------------------|
+| `ATTACHED_PROJECT_CODE` | Os blocos de código representam seus arquivos de código anexados. Se os arquivos forem pequenos o suficiente, você pode copiar e colar o código dentro. Recomendo que você exporte todo o seu repositório de código em um único arquivo anexado usando minha ferramenta [Code-Repository-to-Text-File](https://github.com/PixelPoser/Code-Repository-to-Text-File) para contornar a restrição de upload de 5 arquivos. | `<SEU_ARQUIVO_1.py>`, `<SEU_ARQUIVO_2.py>`, `<SEU_ARQUIVO_3.log>` e assim por diante |
+| `APP_USE_CASE` | Uma breve descrição do propósito e funcionalidade da aplicação. | Texto em linguagem natural |
+| `USER_TASK` | Uma descrição da tarefa específica que o usuário estava realizando quando o erro ocorreu. | Texto em linguagem natural |
+| `ERROR` | A mensagem de erro ou exceção encontrada durante o cenário de depuração. | Texto em linguagem natural ou trecho de código |
 
-The following table describes Claude's output variables. Leave these alone:
+A tabela a seguir descreve as variáveis de saída do Claude. Deixe-as como estão:
 
-| Variable | Description |
-|----------|-------------|
-| `PREDICTIONS` | Claude's educated guesses for potential causes of the error. |
-| `SCRATCHPAD` | A designated area for Claude to document the reasoning process and analysis during the debugging. |
-| `PROBLEMATIC_CODE` | The specific code segment identified as the root cause of the error. |
-| `STEP_BY_STEP_REASONING` | Claude's detailed explanation of the debugging process, from initial assessment to root cause identification. |
-| `EXPLANATION` | Claude's detailed explanation of why the identified code segment is the likely root cause of the error. |
-| `DEBUG_INSTRUCTIONS` | Step-by-step instructions provided by Claude to resolve the identified issue. |
+| Variável | Descrição |
+|----------|-----------|
+| `PREDICTIONS` | Suposições fundamentadas do Claude para possíveis causas do erro. |
+| `SCRATCHPAD` | Uma área designada para o Claude documentar o processo de raciocínio e análise durante a depuração. |
+| `PROBLEMATIC_CODE` | O segmento de código específico identificado como a causa raiz do erro. |
+| `STEP_BY_STEP_REASONING` | A explicação detalhada do Claude sobre o processo de depuração, desde a avaliação inicial até a identificação da causa raiz. |
+| `EXPLANATION` | A explicação detalhada do Claude sobre por que o segmento de código identificado é a provável causa raiz do erro. |
+| `DEBUG_INSTRUCTIONS` | Instruções passo a passo fornecidas pelo Claude para resolver o problema identificado. |
 
-## Code Block Format
+## Formato do Bloco de Código
 
-When attaching project files to the debugging prompt, just rename 'YOUR_FILE_1.py' and so forth with your file name. You must have one for every file. 
+Ao anexar arquivos do projeto ao prompt de depuração, basta renomear 'YOUR_FILE_1.py' e assim por diante com o nome do seu arquivo. Você deve ter um para cada arquivo.
 
-PRO TOP: Take a screenshot or screenshots of your entire repository folder and use the following prompt in ChatGPT or another conversation of Claude to automate the file's XML tag naming:
+DICA PRO: Tire uma captura de tela ou capturas de tela de toda a pasta do seu repositório e use o seguinte prompt no ChatGPT ou em outra conversa do Claude para automatizar a nomeação das tags XML dos arquivos:
 
-Example of real file names to be used in master prompt 
+Exemplo de nomes de arquivos reais para serem usados no prompt principal
 ```
-<attached_project_code> 
+<attached_project_code>
 
- <business_consulting_chatbot.py>
- {{Attached to convo}} 
+ <business_consulting_chatbot.py>
+ {{Anexado à conversa}}
 </business_consulting_chatbot.py>
 
-  <business_interviewer.py> 
-{{Attached to convo}} 
-</business_interviewer.py>  
+  <business_interviewer.py>
+{{Anexado à conversa}}
+</business_interviewer.py>
 
-<index.html> 
-{{Attached to convo}}
+<index.html>
+{{Anexado à conversa}}
 </index.html>
 
 <pdf_conversion.py>
- {{Attached to convo}} 
+ {{Anexado à conversa}}
 </pdf_conversion.py>
 
 <prompts.py>
- {{Attached to convo}} 
+ {{Anexado à conversa}}
 </prompts.py>
 
- </attached_project_code>
+ </attached_project_code>
 
 ```
 
-### Prompt for quick automated XML tag file naming:
+### Prompt para nomeação automatizada rápida de tags XML de arquivos:
 
-1. First attach screenshot of repository:
+1. Primeiro anexe a captura de tela do repositório:
 
-![Screenshot 2024-07-24 at 3 52 39 PM](https://github.com/user-attachments/assets/4b3336d8-61a8-4ed5-b636-f13c072de92e)
+![Screenshot 2024-07-24 at 3 52 39 PM](https://github.com/user-attachments/assets/4b3336d8-61a8-4ed5-b636-f13c072de92e)
 
 
-3. Use the following prompt in ChatGPT or another conversation of Claude for automated naming:  
+3. Use o seguinte prompt no ChatGPT ou em outra conversa do Claude para nomeação automatizada:
 ```
-Analyze the repository in the photo and use the following template to make XML brackets for each file. Leave the inside alone. Write in code block.
+Analise o repositório na foto e use o seguinte modelo para criar tags XML para cada arquivo. Deixe o interior intacto. Escreva em bloco de código.
 """
-<attached_project_code> 
-  <YOUR_FILE_1.py>
- {{Attached to convo}} 
-</YOUR_FILE_1.py>
+<attached_project_code>
+  <SEU_ARQUIVO_1.py>
+ {{Anexado à conversa}}
+</SEU_ARQUIVO_1.py>
 
-  <YOUR_FILE_2.py> 
-{{Attached to convo}} 
-</YOUR_FILE_2.py>  
+  <SEU_ARQUIVO_2.py>
+{{Anexado à conversa}}
+</SEU_ARQUIVO_2.py>
 
-<YOUR_FILE_3.log> 
-{{Attached to convo}}
-</YOUR_FILE_3.log>
+<SEU_ARQUIVO_3.log>
+{{Anexado à conversa}}
+</SEU_ARQUIVO_3.log>
 
- </attached_project_code>
+ </attached_project_code>
 """
 
 ```
 
 
-Ensure that the code blocks are properly formatted and enclosed within the `<attached_project_code>` tags. Provide the necessary file extensions and language-specific syntax highlighting for better readability.
+Certifique-se de que os blocos de código estejam formatados corretamente e incluídos dentro das tags `<attached_project_code>`. Forneça as extensões de arquivo necessárias e destaque de sintaxe específico da linguagem para melhor legibilidade.
 
-## Reasoning and Analysis
+## Raciocínio e Análise
 
-The Ultimate Debugging Prompt for Claude employs a structured approach to guide Claude's reasoning and analysis process. The prompt breaks down the debugging task into the following steps:
+O Prompt Definitivo de Depuração para Claude emprega uma abordagem estruturada para guiar o processo de raciocínio e análise do Claude. O prompt divide a tarefa de depuração nas seguintes etapas:
 
-1. **Error Assessment**: Claude examines the provided error message and user task to gain an initial understanding of the problem.
-2. **Prediction Generation**: Based on the initial assessment, Claude generates educated predictions for potential causes of the error.
-3. **Code Investigation**: Claude meticulously reviews the attached project code, focusing on the segments related to the user task and error.
-4. **Prediction Narrowing**: Using a process of elimination, Claude narrows down the predictions by verifying or disproving each one based on code analysis and logical reasoning.
-5. **Root Cause Identification**: Claude selects the most likely root cause from the remaining predictions and provides a detailed explanation of why it is the culprit.
-6. **Debugging Instructions**: Claude generates clear and actionable step-by-step instructions to resolve the identified issue.
+1. **Avaliação do Erro**: O Claude examina a mensagem de erro fornecida e a tarefa do usuário para obter uma compreensão inicial do problema.
+2. **Geração de Previsões**: Com base na avaliação inicial, o Claude gera previsões fundamentadas para possíveis causas do erro.
+3. **Investigação do Código**: O Claude revisa meticulosamente o código do projeto anexado, focando nos segmentos relacionados à tarefa do usuário e ao erro.
+4. **Refinamento das Previsões**: Usando um processo de eliminação, o Claude refina as previsões verificando ou refutando cada uma com base na análise do código e raciocínio lógico.
+5. **Identificação da Causa Raiz**: O Claude seleciona a causa raiz mais provável das previsões restantes e fornece uma explicação detalhada de por que ela é a culpada.
+6. **Instruções de Depuração**: O Claude gera instruções claras e acionáveis passo a passo para resolver o problema identificado.
 
-This structured approach ensures that Claude follows a logical and systematic debugging process, leading to accurate and efficient error resolution.
+Esta abordagem estruturada garante que o Claude siga um processo de depuração lógico e sistemático, levando a uma resolução de erros precisa e eficiente.
 
-## Integration and Workflow
+## Integração e Fluxo de Trabalho
 
-The Ultimate Debugging Prompt for Claude can be seamlessly integrated into your existing development workflow. Here are some tips for effective integration:
+O Prompt Definitivo de Depuração para Claude pode ser integrado perfeitamente ao seu fluxo de trabalho de desenvolvimento existente. Aqui estão algumas dicas para uma integração eficaz:
 
-1. **Version Control**: Ensure that your project files are properly versioned using a version control system like Git. This allows you to easily attach the relevant files to the debugging prompt.
-2. **Continuous Integration**: Incorporate the debugging prompt into your continuous integration (CI) pipeline. Automatically trigger the prompt when a build fails or when specific error patterns are detected.
-3. **Issue Tracking**: Use the debugging prompt in conjunction with your issue tracking system. Attach the prompt's output, including the step-by-step reasoning and debug instructions, to the relevant issue for easy reference and collaboration.
-4. **Code Review**: Leverage the debugging prompt during code reviews. Attach the prompt to the review request and use Claude's analysis to facilitate discussions and identify potential issues early in the development process.
+1. **Controle de Versão**: Certifique-se de que os arquivos do seu projeto estejam versionados corretamente usando um sistema de controle de versão como o Git. Isso permite que você anexe facilmente os arquivos relevantes ao prompt de depuração.
+2. **Integração Contínua**: Incorpore o prompt de depuração no seu pipeline de integração contínua (CI). Acione automaticamente o prompt quando uma compilação falhar ou quando padrões de erro específicos forem detectados.
+3. **Rastreamento de Problemas**: Use o prompt de depuração em conjunto com seu sistema de rastreamento de problemas. Anexe a saída do prompt, incluindo o raciocínio passo a passo e as instruções de depuração, ao problema relevante para fácil referência e colaboração.
+4. **Revisão de Código**: Utilize o prompt de depuração durante as revisões de código. Anexe o prompt à solicitação de revisão e use a análise do Claude para facilitar discussões e identificar problemas potenciais no início do processo de desenvolvimento.
 
-Remember to adapt the integration approach based on your specific development environment, tools, and team practices.
+Lembre-se de adaptar a abordagem de integração com base no seu ambiente de desenvolvimento específico, ferramentas e práticas da equipe.
 
-## Customization and Extensibility
+## Personalização e Extensibilidade
 
-The Ultimate Debugging Prompt for Claude is designed to be customizable and extensible to suit your specific needs. Consider the following customization options:
+O Prompt Definitivo de Depuração para Claude foi projetado para ser personalizável e extensível para atender às suas necessidades específicas. Considere as seguintes opções de personalização:
 
-1. **Variable Modifications**: Adjust the predefined variables to better align with your project's terminology or add new variables to capture additional debugging information.
-2. **Prompt Structure**: Modify the prompt's structure to emphasize specific aspects of the debugging process or to incorporate additional analysis steps.
-3. **Language Adaptation**: Tailor the prompt to work with different programming languages by modifying the code block format and providing language-specific examples.
-4. **Integration with Other Tools**: Extend the prompt to integrate with other debugging or analysis tools, such as linters, profilers, or test frameworks.
+1. **Modificações de Variáveis**: Ajuste as variáveis predefinidas para melhor alinhar com a terminologia do seu projeto ou adicione novas variáveis para capturar informações adicionais de depuração.
+2. **Estrutura do Prompt**: Modifique a estrutura do prompt para enfatizar aspectos específicos do processo de depuração ou para incorporar etapas de análise adicionais.
+3. **Adaptação de Linguagem**: Adapte o prompt para trabalhar com diferentes linguagens de programação, modificando o formato do bloco de código e fornecendo exemplos específicos da linguagem.
+4. **Integração com Outras Ferramentas**: Estenda o prompt para integrar com outras ferramentas de depuração ou análise, como linters, profilers ou frameworks de teste.
 
-Feel free to experiment with the prompt and share your modifications or improvements with the community. Together, we can continuously enhance the debugging experience with Claude.
+Sinta-se à vontade para experimentar com o prompt e compartilhar suas modificações ou melhorias com a comunidade. Juntos, podemos aprimorar continuamente a experiência de depuração com o Claude.
 
 
-## Conclusion
+## Conclusão
 
-The Ultimate Debugging Prompt for Claude is a powerful tool that leverages Claude's advanced language understanding and reasoning capabilities to revolutionize your debugging workflow. By following the structured approach and utilizing the customization options, you can quickly identify and resolve errors, saving valuable development time.
+O Prompt Definitivo de Depuração para Claude é uma ferramenta poderosa que aproveita as capacidades avançadas de compreensão de linguagem e raciocínio do Claude para revolucionar seu fluxo de trabalho de depuração. Seguindo a abordagem estruturada e utilizando as opções de personalização, você pode identificar e resolver erros rapidamente, economizando um tempo de desenvolvimento valioso.
 
-We encourage you to try out the Ultimate Debugging Prompt for Claude and experience the benefits firsthand. If you have any questions, suggestions, or feedback, please don't hesitate to reach out. Your input is valuable in shaping the future of this debugging solution.
+Encorajamos você a experimentar o Prompt Definitivo de Depuração para Claude e vivenciar os benefícios em primeira mão. Se você tiver dúvidas, sugestões ou feedback, por favor não hesite em entrar em contato. Sua opinião é valiosa para moldar o futuro desta solução de depuração.
 
-Happy debugging with Claude!
+Boa depuração com o Claude!
